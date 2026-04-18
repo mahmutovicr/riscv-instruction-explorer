@@ -36,21 +36,30 @@ npm test
 ## Sample Output
 
 ```
-╔════════════════════════════════════╗
-║   RISC-V INSTRUCTION SET EXPLORER  ║
-╚════════════════════════════════════╝
-
 TIER 1 — INSTRUCTION SET PARSING
+┌─────────────────┬───────────────────┬──────────────────┐
+│ Extension       │ Instruction Count │ Example Mnemonic │
+├─────────────────┼───────────────────┼──────────────────┤
+│ rv_i            │ 37                │ ADD              │
+│ rv_m            │ 8                 │ DIV              │
+│ rv_zba          │ 3                 │ SH1ADD           │
+│ rv_v            │ 627               │ VAADD_VV         │
+└─────────────────┴───────────────────┴──────────────────┘
+Total extensions: 114  |  Total instructions: 1,188
+Multi-extension instructions: 73
 
-┌─────────────┬───────────────────┬──────────────────┐
-│ Extension   │ Instruction Count │ Example Mnemonic │
-├─────────────┼───────────────────┼──────────────────┤
-│ rv_i        │ 47                │ ADD              │
-│ rv_m        │ 8                 │ MUL              │
-│ rv_zba      │ 4                 │ SH1ADD           │
-└─────────────┴───────────────────┴──────────────────┘
+TIER 2 — CROSS-REFERENCE ISA MANUAL
+✓ Matched: 16    ✗ JSON only: 69    ✗ Manual only: 12
+SUMMARY: 16 matched, 69 in JSON only, 12 in manual only
 
-SUMMARY: 42 matched, 3 in JSON only, 5 in manual only
+TIER 3 — EXTENSION SHARING GRAPH
+rv_zk
+  └─ rv_zbb (via ANDN)
+  └─ rv_zkn (via ANDN)
+  └─ rv_zknh (via SHA256SIG0)
+Graph has 32 nodes and 277 edges.
+
+✓ Program completed successfully!
 ```
 
 ## Design Decisions
