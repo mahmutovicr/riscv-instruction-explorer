@@ -1,8 +1,10 @@
 # RISC-V Instruction Set Explorer
 
-A JavaScript tool that parses, cross-references and visualizes RISC-V instruction set extensions.
+## About
 
-## What it does
+A JavaScript tool that parses, cross-references and visualizes RISC-V instruction set extensions
+
+## Features
 
 - **Tier 1** — Parses `instr_dict.json` and groups all instructions by extension tag. Prints a summary table and lists instructions that belong to multiple extensions.
 - **Tier 2** — Fetches the official RISC-V ISA manual from GitHub, scans AsciiDoc source files for extension names and cross-references them against the JSON data.
