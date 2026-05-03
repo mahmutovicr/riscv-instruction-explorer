@@ -18,7 +18,7 @@ A JavaScript tool that parses, cross-references and visualizes RISC-V instructio
 ## Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/riscv-instruction-explorer.git
+git clone https://github.com/mahmutovicr/riscv-instruction-explorer.git
 cd riscv-instruction-explorer
 npm install
 ```
